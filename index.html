@@ -1,0 +1,5565 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>フランス語 重要600語 MCQ暗記アプリ</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --card: #ffffff;
+      --ink: #172033;
+      --muted: #657087;
+      --line: #dde3ef;
+      --accent: #3158d4;
+      --accent-2: #eef3ff;
+      --ok: #127a44;
+      --ok-bg: #e8f7ef;
+      --bad: #b42318;
+      --bad-bg: #fff0ed;
+      --shadow: 0 18px 50px rgba(28, 44, 84, .12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(49,88,212,.14), transparent 34rem),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 25%, var(--bg) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .app {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+      padding: 18px 14px 70px;
+    }
+
+    header {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 10px 2px 18px;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: clamp(24px, 5vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .title p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel, .quiz-card {
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(221,227,239,.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      padding: 16px;
+      position: sticky;
+      top: 12px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .group-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .group-btn {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+
+    .group-btn:hover { transform: translateY(-1px); border-color: #b9c5e5; }
+    .group-btn.active {
+      background: var(--accent-2);
+      border-color: rgba(49,88,212,.55);
+    }
+
+    .group-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .group-name {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .mini-bar {
+      margin-top: 8px;
+      height: 6px;
+      background: #edf1f8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #7790ef);
+      border-radius: 999px;
+    }
+
+    .quiz-card {
+      padding: clamp(18px, 4vw, 30px);
+      min-height: 560px;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .progress-wrap {
+      flex: 1 1 280px;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .progress {
+      height: 9px;
+      background: #edf1f8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #7790ef);
+      border-radius: 999px;
+      transition: width .25s ease;
+    }
+
+    .score {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .score span {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #f1f4fa;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .question-label {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    .term {
+      margin: 12px 0 8px;
+      font-size: clamp(34px, 8vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .choices {
+      display: grid;
+      gap: 11px;
+      margin-top: 18px;
+    }
+
+    .choice {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 17px;
+      padding: 15px 16px;
+      text-align: left;
+      font-size: 16px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .choice:hover { transform: translateY(-1px); border-color: #b9c5e5; }
+    .choice[disabled] { cursor: default; transform: none; opacity: .92; }
+    .choice.correct {
+      border-color: rgba(18,122,68,.38);
+      background: var(--ok-bg);
+    }
+    .choice.wrong {
+      border-color: rgba(180,35,24,.38);
+      background: var(--bad-bg);
+    }
+    .choice .mark {
+      width: 28px; height: 28px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      flex: 0 0 auto;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fafbfe;
+      line-height: 1.7;
+    }
+    .result.show { display: block; }
+    .result.ok { background: var(--ok-bg); border-color: rgba(18,122,68,.28); }
+    .result.bad { background: var(--bad-bg); border-color: rgba(180,35,24,.28); }
+    .result strong { display: block; font-size: 18px; margin-bottom: 4px; }
+    .correct-answer {
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: none;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .actions.show { display: flex; }
+
+    button.primary, button.secondary, button.ghost {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 12px 22px rgba(49,88,212,.24);
+    }
+
+    button.secondary {
+      background: #eef2fb;
+      color: var(--ink);
+    }
+
+    button.ghost {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .settings {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .settings label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .review {
+      display: none;
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .review.show { display: block; }
+
+    .review h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .word-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 10px;
+      min-width: 0;
+    }
+
+    .word-card .w {
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .word-card .m {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      .panel { position: static; }
+      header { flex-direction: column; }
+      .quiz-card { min-height: auto; }
+      .word-grid { grid-template-columns: 1fr; }
+      .group-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .group-btn { padding: 10px; }
+    }
+
+    @media (max-width: 520px) {
+      .app { padding: 13px 10px 50px; }
+      .group-list { grid-template-columns: 1fr; }
+      .term { font-size: 38px; }
+      .choice { font-size: 15px; padding: 14px; }
+      .score span { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title">
+        <h1>フランス語 重要600語<br>MCQ暗記アプリ</h1>
+        <p>教材内の重要語・頻出フレーズを50語ずつ12ブロック化。選択肢を押すと正解が表示され、次の問題へ進みます。</p>
+      </div>
+      <div class="pill" aria-label="語数">600語 / 12ブロック</div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel">
+        <h2>ブロック選択</h2>
+        <div id="groupList" class="group-list"></div>
+        <div class="settings">
+          <label><input type="checkbox" id="shuffleToggle"> このブロックをシャッフル</label>
+          <label><input type="checkbox" id="autoNextToggle"> 正解時だけ自動で次へ <span style="opacity:.7">0.8秒</span></label>
+          <button class="ghost" id="resetProgressBtn" type="button">全進捗をリセット</button>
+        </div>
+        <p class="footer-note">進捗はこのブラウザのlocalStorageに保存されます。GitHub PagesにこのHTML単体を置くだけで動きます。</p>
+      </aside>
+
+      <section class="quiz-card">
+        <div class="topline">
+          <div class="progress-wrap">
+            <div class="progress-text">
+              <span id="blockTitle">Block 1</span>
+              <span id="progressText">1 / 50</span>
+            </div>
+            <div class="progress"><span id="progressBar"></span></div>
+          </div>
+          <div class="score">
+            <span id="scoreText">正解 0 / 0</span>
+            <span id="savedText">保存済み 0 / 50</span>
+          </div>
+        </div>
+
+        <div class="question-label">このフランス語の意味は？</div>
+        <div id="term" class="term"></div>
+        <div id="meta" class="meta"></div>
+        <div id="choices" class="choices"></div>
+
+        <div id="result" class="result"></div>
+
+        <div id="actions" class="actions">
+          <button id="nextBtn" class="primary" type="button">次の問題へ</button>
+          <button id="retryWrongBtn" class="secondary" type="button">このブロックの誤答だけ復習</button>
+          <button id="showListBtn" class="ghost" type="button">この50語を一覧表示</button>
+        </div>
+
+        <div id="review" class="review">
+          <h3>このブロックの50語</h3>
+          <div id="wordGrid" class="word-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script id="vocab-data" type="application/json">
+[
+  {
+    "term": "Ah bon ?",
+    "meaning": "えっ、そうなの？",
+    "source": "教科書/問題集：表",
+    "id": 1,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "C'est vrai ?",
+    "meaning": "本当に？",
+    "source": "教科書/問題集：表",
+    "id": 2,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "D'accord",
+    "meaning": "わかった / OK",
+    "source": "教科書/問題集：表",
+    "id": 3,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Exactement",
+    "meaning": "その通り",
+    "source": "教科書/問題集：表",
+    "id": 4,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Tout à fait",
+    "meaning": "まさにそう",
+    "source": "教科書/問題集：表",
+    "id": 5,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Bien sûr",
+    "meaning": "もちろん",
+    "source": "教科書/問題集：表",
+    "id": 6,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Ah oui",
+    "meaning": "ああ、そうだね",
+    "source": "教科書/問題集：表",
+    "id": 7,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Ah, je vois",
+    "meaning": "ああ、なるほど",
+    "source": "教科書/問題集：表",
+    "id": 8,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "C'est cool",
+    "meaning": "いいね",
+    "source": "教科書/問題集：表",
+    "id": 9,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "C'est super",
+    "meaning": "すごいね",
+    "source": "教科書/問題集：表",
+    "id": 10,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "C'est dommage",
+    "meaning": "残念だね",
+    "source": "教科書/問題集：表",
+    "id": 11,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "C'est bizarre",
+    "meaning": "変だね",
+    "source": "教科書/問題集：表",
+    "id": 12,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "C'est pas mal",
+    "meaning": "悪くないね",
+    "source": "教科書/問題集：表",
+    "id": 13,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "C'est nul",
+    "meaning": "ひどいね / 最悪",
+    "source": "教科書/問題集：表",
+    "id": 14,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "mais",
+    "meaning": "でも",
+    "source": "教科書/問題集：表",
+    "id": 15,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "donc",
+    "meaning": "だから",
+    "source": "教科書/問題集：表",
+    "id": 16,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "parce que",
+    "meaning": "なぜなら",
+    "source": "教科書/問題集：表",
+    "id": 17,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "en fait",
+    "meaning": "実は / 実際は",
+    "source": "教科書/問題集：表",
+    "id": 18,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "par contre",
+    "meaning": "一方で / でも",
+    "source": "教科書/問題集：表",
+    "id": 19,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "en plus",
+    "meaning": "しかも / そのうえ",
+    "source": "教科書/問題集：表",
+    "id": 20,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "par exemple",
+    "meaning": "例えば",
+    "source": "教科書/問題集：表",
+    "id": 21,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "surtout",
+    "meaning": "特に",
+    "source": "教科書/問題集：表",
+    "id": 22,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "peut-être",
+    "meaning": "たぶん",
+    "source": "教科書/問題集：表",
+    "id": 23,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "normalement",
+    "meaning": "普通は / 本来なら",
+    "source": "教科書/問題集：表",
+    "id": 24,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "franchement",
+    "meaning": "正直言って",
+    "source": "教科書/問題集：表",
+    "id": 25,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "bon / bon ben",
+    "meaning": "えーと / じゃあ",
+    "source": "教科書/問題集：表",
+    "id": 26,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "bref",
+    "meaning": "要するに",
+    "source": "教科書/問題集：表",
+    "id": 27,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "après",
+    "meaning": "その後 / あとは",
+    "source": "教科書/問題集：表",
+    "id": 28,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "et puis",
+    "meaning": "それから",
+    "source": "教科書/問題集：表",
+    "id": 29,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "quoi",
+    "meaning": "〜みたいな",
+    "source": "教科書/問題集：表",
+    "id": 30,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "voilà",
+    "meaning": "そういうこと / 以上",
+    "source": "教科書/問題集：表",
+    "id": 31,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Euh...",
+    "meaning": "えーと...",
+    "source": "教科書/問題集：表",
+    "id": 32,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Comment dire...",
+    "meaning": "何て言うか...",
+    "source": "教科書/問題集：表",
+    "id": 33,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Attends / Attendez",
+    "meaning": "ちょっと待って",
+    "source": "教科書/問題集：表",
+    "id": 34,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "C'est quoi le mot...",
+    "meaning": "なんて言葉だっけ...",
+    "source": "教科書/問題集：表",
+    "id": 35,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Tu sais...",
+    "meaning": "君は知っている / わかる",
+    "source": "教科書/問題集：表",
+    "id": 36,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Comment on dit ○○ en français ?",
+    "meaning": "○○ってフランス語で何て言う？",
+    "source": "教科書/問題集：表",
+    "id": 37,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Je cherche le mot",
+    "meaning": "言葉を探してる",
+    "source": "教科書/問題集：表",
+    "id": 38,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Tu peux répéter ?",
+    "meaning": "もう一回言って？",
+    "source": "教科書/問題集：表",
+    "id": 39,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Plus lentement, s'il te plaît",
+    "meaning": "もっとゆっくりお願い",
+    "source": "教科書/問題集：表",
+    "id": 40,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "J'ai pas compris",
+    "meaning": "わからなかった",
+    "source": "教科書/問題集：表",
+    "id": 41,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Ça veut dire quoi ?",
+    "meaning": "それどういう意味？",
+    "source": "教科書/問題集：表",
+    "id": 42,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "C'est-à-dire ?",
+    "meaning": "つまり？",
+    "source": "教科書/問題集：表",
+    "id": 43,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "Tu veux dire que... ?",
+    "meaning": "〜ってこと？",
+    "source": "教科書/問題集：表",
+    "id": 44,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "je suis",
+    "meaning": "私は〜です / 〜である",
+    "source": "教科書/問題集：表",
+    "id": 45,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "tu es",
+    "meaning": "君は〜です / 〜である",
+    "source": "教科書/問題集：表",
+    "id": 46,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "il/elle/on est",
+    "meaning": "彼/彼女/私たちは〜です",
+    "source": "教科書/問題集：表",
+    "id": 47,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "ils/elles sont",
+    "meaning": "彼ら/彼女らは〜です",
+    "source": "教科書/問題集：表",
+    "id": 48,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "j'ai",
+    "meaning": "私は持っている / 〜がある",
+    "source": "教科書/問題集：表",
+    "id": 49,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "tu as",
+    "meaning": "君は持っている / 〜がある",
+    "source": "教科書/問題集：表",
+    "id": 50,
+    "group": 1,
+    "groupName": "相槌・つなぎ言葉"
+  },
+  {
+    "term": "il/elle/on a",
+    "meaning": "彼/彼女/私たちは持っている",
+    "source": "教科書/問題集：表",
+    "id": 51,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "ils/elles ont",
+    "meaning": "彼ら/彼女らは持っている",
+    "source": "教科書/問題集：表",
+    "id": 52,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "je vais",
+    "meaning": "私は行く / 〜するつもり",
+    "source": "教科書/問題集：表",
+    "id": 53,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "tu vas",
+    "meaning": "君は行く / 〜するつもり",
+    "source": "教科書/問題集：表",
+    "id": 54,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "il/elle/on va",
+    "meaning": "彼/彼女/私たちは行く",
+    "source": "教科書/問題集：表",
+    "id": 55,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "ils/elles vont",
+    "meaning": "彼ら/彼女らは行く",
+    "source": "教科書/問題集：表",
+    "id": 56,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "je fais",
+    "meaning": "私はする / 作る",
+    "source": "教科書/問題集：表",
+    "id": 57,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "tu fais",
+    "meaning": "君はする / 作る",
+    "source": "教科書/問題集：表",
+    "id": 58,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "il/elle/on fait",
+    "meaning": "彼/彼女/私たちはする",
+    "source": "教科書/問題集：表",
+    "id": 59,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "ils/elles font",
+    "meaning": "彼ら/彼女らはする",
+    "source": "教科書/問題集：表",
+    "id": 60,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "je peux",
+    "meaning": "私はできる",
+    "source": "教科書/問題集：表",
+    "id": 61,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "tu peux",
+    "meaning": "君はできる",
+    "source": "教科書/問題集：表",
+    "id": 62,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "il/elle/on peut",
+    "meaning": "彼/彼女/私たちはできる",
+    "source": "教科書/問題集：表",
+    "id": 63,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "ils/elles peuvent",
+    "meaning": "彼ら/彼女らはできる",
+    "source": "教科書/問題集：表",
+    "id": 64,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "je veux",
+    "meaning": "私は欲しい / したい",
+    "source": "教科書/問題集：表",
+    "id": 65,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "tu veux",
+    "meaning": "君は欲しい / したい",
+    "source": "教科書/問題集：表",
+    "id": 66,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "il/elle/on veut",
+    "meaning": "彼/彼女/私たちは欲しい",
+    "source": "教科書/問題集：表",
+    "id": 67,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "ils/elles veulent",
+    "meaning": "彼ら/彼女らは欲しい",
+    "source": "教科書/問題集：表",
+    "id": 68,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "je dois",
+    "meaning": "私は〜しなければならない",
+    "source": "教科書/問題集：表",
+    "id": 69,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "tu dois",
+    "meaning": "君は〜しなければならない",
+    "source": "教科書/問題集：表",
+    "id": 70,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "il/elle/on doit",
+    "meaning": "彼/彼女/私たちは〜しなければならない",
+    "source": "教科書/問題集：表",
+    "id": 71,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "ils/elles doivent",
+    "meaning": "彼ら/彼女らは〜しなければならない",
+    "source": "教科書/問題集：表",
+    "id": 72,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "je sais",
+    "meaning": "私は知っている / わかる",
+    "source": "教科書/問題集：表",
+    "id": 73,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "il/elle/on sait",
+    "meaning": "彼/彼女/私たちは知っている",
+    "source": "教科書/問題集：表",
+    "id": 74,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "ils/elles savent",
+    "meaning": "彼ら/彼女らは知っている",
+    "source": "教科書/問題集：表",
+    "id": 75,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "je dis",
+    "meaning": "私は言う",
+    "source": "教科書/問題集：表",
+    "id": 76,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "tu dis",
+    "meaning": "君は言う",
+    "source": "教科書/問題集：表",
+    "id": 77,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "il/elle/on dit",
+    "meaning": "彼/彼女/私たちは言う",
+    "source": "教科書/問題集：表",
+    "id": 78,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "ils/elles disent",
+    "meaning": "彼ら/彼女らは言う",
+    "source": "教科書/問題集：表",
+    "id": 79,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "je prends",
+    "meaning": "私は取る / 注文する",
+    "source": "教科書/問題集：表",
+    "id": 80,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "tu prends",
+    "meaning": "君は取る / 注文する",
+    "source": "教科書/問題集：表",
+    "id": 81,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "il/elle/on prend",
+    "meaning": "彼/彼女/私たちは取る",
+    "source": "教科書/問題集：表",
+    "id": 82,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "ils/elles prennent",
+    "meaning": "彼ら/彼女らは取る",
+    "source": "教科書/問題集：表",
+    "id": 83,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "Je ne sais pas",
+    "meaning": "わからない（口語: Je sais pas）",
+    "source": "教科書/問題集：表",
+    "id": 84,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "Je ne peux pas",
+    "meaning": "できない（口語: Je peux pas）",
+    "source": "教科書/問題集：表",
+    "id": 85,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "Je ne veux pas",
+    "meaning": "欲しくない / したくない（口語）",
+    "source": "教科書/問題集：表",
+    "id": 86,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "Ce n'est pas bon",
+    "meaning": "よくない / おいしくない（口語）",
+    "source": "教科書/問題集：表",
+    "id": 87,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "Il n'y a pas",
+    "meaning": "〜がない（口語: Y a pas）",
+    "source": "教科書/問題集：表",
+    "id": 88,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "été",
+    "meaning": "J'ai été malade.",
+    "source": "教科書/問題集：表",
+    "id": 89,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "avoir",
+    "meaning": "持っている / 〜がある",
+    "source": "教科書/問題集：表",
+    "id": 90,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "fait",
+    "meaning": "J'ai fait les courses.",
+    "source": "教科書/問題集：表",
+    "id": 91,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "dit",
+    "meaning": "J'ai dit oui.",
+    "source": "教科書/問題集：表",
+    "id": 92,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "pris",
+    "meaning": "J'ai pris le train.",
+    "source": "教科書/問題集：表",
+    "id": 93,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "mis",
+    "meaning": "J'ai mis la table.",
+    "source": "教科書/問題集：表",
+    "id": 94,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "voulu",
+    "meaning": "J'ai voulu partir.",
+    "source": "教科書/問題集：表",
+    "id": 95,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "venu",
+    "meaning": "Il est venu.",
+    "source": "教科書/問題集：表",
+    "id": 96,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "connu",
+    "meaning": "J'ai connu ça.",
+    "source": "教科書/問題集：表",
+    "id": 97,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "Je vais manger.",
+    "meaning": "食べるつもり",
+    "source": "教科書/問題集：表",
+    "id": 98,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "On va partir.",
+    "meaning": "出発する",
+    "source": "教科書/問題集：表",
+    "id": 99,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "Tu vas faire quoi demain ?",
+    "meaning": "明日何する？",
+    "source": "教科書/問題集：表",
+    "id": 100,
+    "group": 2,
+    "groupName": "基本動詞・文型"
+  },
+  {
+    "term": "Il va pleuvoir.",
+    "meaning": "雨が降りそう",
+    "source": "教科書/問題集：表",
+    "id": 101,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "On va voir.",
+    "meaning": "様子を見よう",
+    "source": "教科書/問題集：表",
+    "id": 102,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Bonjour.",
+    "meaning": "おはよう",
+    "source": "教科書/問題集：表",
+    "id": 103,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "T'as bien dormi ?",
+    "meaning": "よく寝た？",
+    "source": "教科書/問題集：表",
+    "id": 104,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Oui, très bien. Et toi ?",
+    "meaning": "うん、すごくよく。あなたは？",
+    "source": "教科書/問題集：表",
+    "id": 105,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Pas trop, j'ai mal dormi.",
+    "meaning": "あんまり、よく寝れなかった",
+    "source": "教科書/問題集：表",
+    "id": 106,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Il est quelle heure ?",
+    "meaning": "何時？",
+    "source": "教科書/問題集：表",
+    "id": 107,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Il est sept heures.",
+    "meaning": "7時だよ",
+    "source": "教科書/問題集：表",
+    "id": 108,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Tu veux un café ?",
+    "meaning": "コーヒーいる？",
+    "source": "教科書/問題集：表",
+    "id": 109,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Oui, je veux bien.",
+    "meaning": "うん、お願い",
+    "source": "教科書/問題集：表",
+    "id": 110,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Je dois partir bientôt.",
+    "meaning": "もうすぐ出なきゃ",
+    "source": "教科書/問題集：表",
+    "id": 111,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "À ce soir.",
+    "meaning": "今晩ね",
+    "source": "教科書/問題集：表",
+    "id": 112,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Bonne journée !",
+    "meaning": "いい一日を！",
+    "source": "教科書/問題集：表",
+    "id": 113,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "On mange quoi ce soir ?",
+    "meaning": "今晩何食べる？",
+    "source": "教科書/問題集：表",
+    "id": 114,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "J'ai envie de...",
+    "meaning": "〜したい気分",
+    "source": "教科書/問題集：表",
+    "id": 115,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "On commande ?",
+    "meaning": "出前取る？",
+    "source": "教科書/問題集：表",
+    "id": 116,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "On fait la cuisine ?",
+    "meaning": "料理する？",
+    "source": "教科書/問題集：表",
+    "id": 117,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "C'est prêt.",
+    "meaning": "できたよ",
+    "source": "教科書/問題集：表",
+    "id": 118,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "C'est bon !",
+    "meaning": "おいしい！",
+    "source": "教科書/問題集：表",
+    "id": 119,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "C'est trop salé / sucré.",
+    "meaning": "塩辛すぎ / 甘すぎ",
+    "source": "教科書/問題集：表",
+    "id": 120,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Tu veux encore ?",
+    "meaning": "おかわりいる？",
+    "source": "教科書/問題集：表",
+    "id": 121,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Non, j'ai plus faim.",
+    "meaning": "いや、もうお腹いっぱい",
+    "source": "教科書/問題集：表",
+    "id": 122,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "C'est moi qui fais la vaisselle.",
+    "meaning": "洗い物は私がやる",
+    "source": "教科書/問題集：表",
+    "id": 123,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "On a plus de lait.",
+    "meaning": "牛乳がもうない",
+    "source": "教科書/問題集：表",
+    "id": 124,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Il faut acheter...",
+    "meaning": "〜を買わないと",
+    "source": "教科書/問題集：表",
+    "id": 125,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "À table !",
+    "meaning": "ごはんだよ！",
+    "source": "教科書/問題集：表",
+    "id": 126,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "On sort ?",
+    "meaning": "出かける？",
+    "source": "教科書/問題集：表",
+    "id": 127,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "On va où ?",
+    "meaning": "どこ行く？",
+    "source": "教科書/問題集：表",
+    "id": 128,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "On y va ?",
+    "meaning": "行こうか？",
+    "source": "教科書/問題集：表",
+    "id": 129,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "C'est loin ?",
+    "meaning": "遠い？",
+    "source": "教科書/問題集：表",
+    "id": 130,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "C'est à combien de minutes ?",
+    "meaning": "何分くらい？",
+    "source": "教科書/問題集：表",
+    "id": 131,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "On prend le train ou la voiture ?",
+    "meaning": "電車で行く？車で行く？",
+    "source": "教科書/問題集：表",
+    "id": 132,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "On est arrivés.",
+    "meaning": "着いたよ",
+    "source": "教科書/問題集：表",
+    "id": 133,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "C'est par là.",
+    "meaning": "あっちだよ",
+    "source": "教科書/問題集：表",
+    "id": 134,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "On est perdus.",
+    "meaning": "迷ったね",
+    "source": "教科書/問題集：表",
+    "id": 135,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "On rentre ?",
+    "meaning": "帰る？",
+    "source": "教科書/問題集：表",
+    "id": 136,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Il fait beau.",
+    "meaning": "天気がいい",
+    "source": "教科書/問題集：表",
+    "id": 137,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Il fait chaud.",
+    "meaning": "暑い",
+    "source": "教科書/問題集：表",
+    "id": 138,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Il fait froid.",
+    "meaning": "寒い",
+    "source": "教科書/問題集：表",
+    "id": 139,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Il pleut.",
+    "meaning": "雨が降ってる",
+    "source": "教科書/問題集：表",
+    "id": 140,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Il neige.",
+    "meaning": "雪が降ってる",
+    "source": "教科書/問題集：表",
+    "id": 141,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Il fait humide.",
+    "meaning": "蒸し暑い/湿気がある",
+    "source": "教科書/問題集：表",
+    "id": 142,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Quel temps demain ?",
+    "meaning": "明日の天気は？",
+    "source": "教科書/問題集：表",
+    "id": 143,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Ça va ?",
+    "meaning": "元気？",
+    "source": "教科書/問題集：表",
+    "id": 144,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Ça va. / Ça va bien.",
+    "meaning": "元気だよ",
+    "source": "教科書/問題集：表",
+    "id": 145,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Pas trop. / Bof.",
+    "meaning": "あんまり / まあまあ",
+    "source": "教科書/問題集：表",
+    "id": 146,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Je suis fatigué(e).",
+    "meaning": "疲れた",
+    "source": "教科書/問題集：表",
+    "id": 147,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "Je suis crevé(e).",
+    "meaning": "めっちゃ疲れた",
+    "source": "教科書/問題集：表",
+    "id": 148,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "J'ai mal à la tête.",
+    "meaning": "頭が痛い",
+    "source": "教科書/問題集：表",
+    "id": 149,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "J'ai mal au ventre.",
+    "meaning": "お腹が痛い",
+    "source": "教科書/問題集：表",
+    "id": 150,
+    "group": 3,
+    "groupName": "日常フレーズ：朝・食事・移動"
+  },
+  {
+    "term": "J'ai mal au dos.",
+    "meaning": "背中/腰が痛い",
+    "source": "教科書/問題集：表",
+    "id": 151,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je suis content(e).",
+    "meaning": "嬉しい",
+    "source": "教科書/問題集：表",
+    "id": 152,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je suis stressé(e).",
+    "meaning": "ストレスを感じている",
+    "source": "教科書/問題集：表",
+    "id": 153,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je suis énervé(e).",
+    "meaning": "イライラしてる",
+    "source": "教科書/問題集：表",
+    "id": 154,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "J'en ai marre.",
+    "meaning": "うんざりだ / もう嫌",
+    "source": "教科書/問題集：表",
+    "id": 155,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je m'ennuie.",
+    "meaning": "退屈だ",
+    "source": "教科書/問題集：表",
+    "id": 156,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Ça me fait plaisir.",
+    "meaning": "それ嬉しい",
+    "source": "教科書/問題集：表",
+    "id": 157,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "J'ai la flemme.",
+    "meaning": "やる気が出ない / めんどくさい",
+    "source": "教科書/問題集：表",
+    "id": 158,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Tu fais quoi ce week-end ?",
+    "meaning": "今週末何する？",
+    "source": "教科書/問題集：表",
+    "id": 159,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "On fait quoi demain ?",
+    "meaning": "明日何する？",
+    "source": "教科書/問題集：表",
+    "id": 160,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Tu es libre samedi ?",
+    "meaning": "土曜あいてる？",
+    "source": "教科書/問題集：表",
+    "id": 161,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "On pourrait aller...",
+    "meaning": "〜に行けるかも",
+    "source": "教科書/問題集：表",
+    "id": 162,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Ça te dit ?",
+    "meaning": "やりたい？",
+    "source": "教科書/問題集：表",
+    "id": 163,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Ça me dit bien.",
+    "meaning": "いいね、やりたい",
+    "source": "教科書/問題集：表",
+    "id": 164,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Ça me dit pas trop.",
+    "meaning": "あんまり気が乗らない",
+    "source": "教科書/問題集：表",
+    "id": 165,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "On verra.",
+    "meaning": "様子見よう",
+    "source": "教科書/問題集：表",
+    "id": 166,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "C'est prévu pour quand ?",
+    "meaning": "いつの予定？",
+    "source": "教科書/問題集：表",
+    "id": 167,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "C'est annulé.",
+    "meaning": "キャンセルになった",
+    "source": "教科書/問題集：表",
+    "id": 168,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "C'est combien ?",
+    "meaning": "いくらですか？",
+    "source": "教科書/問題集：表",
+    "id": 169,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je prends ça.",
+    "meaning": "これにします",
+    "source": "教科書/問題集：表",
+    "id": 170,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je voudrais...",
+    "meaning": "〜をお願いします",
+    "source": "教科書/問題集：表",
+    "id": 171,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "C'est trop cher.",
+    "meaning": "高すぎる",
+    "source": "教科書/問題集：表",
+    "id": 172,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "C'est en solde ?",
+    "meaning": "セール中？",
+    "source": "教科書/問題集：表",
+    "id": 173,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Vous avez ça en... ?",
+    "meaning": "〜のサイズ/色ありますか？",
+    "source": "教科書/問題集：表",
+    "id": 174,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je regarde juste.",
+    "meaning": "見てるだけです",
+    "source": "教科書/問題集：表",
+    "id": 175,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "On passe à la caisse.",
+    "meaning": "レジに行こう",
+    "source": "教科書/問題集：表",
+    "id": 176,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Une table pour deux, s'il vous plaît.",
+    "meaning": "2人用のテーブルお願いします",
+    "source": "教科書/問題集：表",
+    "id": 177,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "La carte, s'il vous plaît.",
+    "meaning": "メニューお願いします",
+    "source": "教科書/問題集：表",
+    "id": 178,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Qu'est-ce que vous conseillez ?",
+    "meaning": "おすすめは何ですか？",
+    "source": "教科書/問題集：表",
+    "id": 179,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je suis allergique à...",
+    "meaning": "〜アレルギーがあります",
+    "source": "教科書/問題集：表",
+    "id": 180,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "L'addition, s'il vous plaît.",
+    "meaning": "お会計お願いします",
+    "source": "教科書/問題集：表",
+    "id": 181,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "C'est pour emporter.",
+    "meaning": "テイクアウトで",
+    "source": "教科書/問題集：表",
+    "id": 182,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "On partage ?",
+    "meaning": "シェアする？",
+    "source": "教科書/問題集：表",
+    "id": 183,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "C'était très bon.",
+    "meaning": "とてもおいしかったです",
+    "source": "教科書/問題集：表",
+    "id": 184,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je travaille chez Sysmex.",
+    "meaning": "Sysmexで働いてます",
+    "source": "教科書/問題集：表",
+    "id": 185,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je suis ingénieur.",
+    "meaning": "エンジニアです",
+    "source": "教科書/問題集：表",
+    "id": 186,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je fais du développement de produits.",
+    "meaning": "製品開発をしてます",
+    "source": "教科書/問題集：表",
+    "id": 187,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "C'est dans le domaine médical.",
+    "meaning": "医療分野です",
+    "source": "教科書/問題集：表",
+    "id": 188,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "C'était comment ta journée ?",
+    "meaning": "今日どうだった？",
+    "source": "教科書/問題集：表",
+    "id": 189,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "C'était une grosse journée.",
+    "meaning": "忙しい一日だった",
+    "source": "教科書/問題集：表",
+    "id": 190,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "J'ai beaucoup de boulot.",
+    "meaning": "仕事がたくさんある",
+    "source": "教科書/問題集：表",
+    "id": 191,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je suis en télétravail.",
+    "meaning": "リモートワーク中",
+    "source": "教科書/問題集：表",
+    "id": 192,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "J'ai une réunion.",
+    "meaning": "会議がある",
+    "source": "教科書/問題集：表",
+    "id": 193,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Mon collègue est sympa.",
+    "meaning": "同僚は感じいい",
+    "source": "教科書/問題集：表",
+    "id": 194,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Mon chef est...",
+    "meaning": "上司は...",
+    "source": "教科書/問題集：表",
+    "id": 195,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je m'appelle Tsuki.",
+    "meaning": "つきと言います",
+    "source": "教科書/問題集：表",
+    "id": 196,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je suis japonais.",
+    "meaning": "日本人です",
+    "source": "教科書/問題集：表",
+    "id": 197,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "J'habite à Kobe.",
+    "meaning": "神戸に住んでます",
+    "source": "教科書/問題集：表",
+    "id": 198,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je viens du Japon.",
+    "meaning": "日本から来ました",
+    "source": "教科書/問題集：表",
+    "id": 199,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Je parle un peu français.",
+    "meaning": "フランス語少し話します",
+    "source": "教科書/問題集：表",
+    "id": 200,
+    "group": 4,
+    "groupName": "感情・体調・予定"
+  },
+  {
+    "term": "Voici Marine, ma fiancée.",
+    "meaning": "こちらは婚約者のMarineです",
+    "source": "教科書/問題集：表",
+    "id": 201,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Enchanté(e).",
+    "meaning": "はじめまして",
+    "source": "教科書/問題集：表",
+    "id": 202,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Ça fait combien de temps que tu es au Japon ?",
+    "meaning": "日本にどれくらいいるの？",
+    "source": "教科書/問題集：表",
+    "id": 203,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Tu fais quoi dans la vie ?",
+    "meaning": "仕事は何してるの？",
+    "source": "教科書/問題集：表",
+    "id": 204,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Je pense que...",
+    "meaning": "〜と思う",
+    "source": "教科書/問題集：表",
+    "id": 205,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "À mon avis...",
+    "meaning": "私の意見では...",
+    "source": "教科書/問題集：表",
+    "id": 206,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Je trouve que c'est...",
+    "meaning": "〜だと思う",
+    "source": "教科書/問題集：表",
+    "id": 207,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Je suis d'accord.",
+    "meaning": "同意する",
+    "source": "教科書/問題集：表",
+    "id": 208,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Je suis pas d'accord.",
+    "meaning": "同意しない",
+    "source": "教科書/問題集：表",
+    "id": 209,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Ça dépend.",
+    "meaning": "場合による",
+    "source": "教科書/問題集：表",
+    "id": 210,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "C'est possible.",
+    "meaning": "ありえる",
+    "source": "教科書/問題集：表",
+    "id": 211,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Je sais pas trop.",
+    "meaning": "よくわからない",
+    "source": "教科書/問題集：表",
+    "id": 212,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "C'est une bonne idée.",
+    "meaning": "いいアイデアだ",
+    "source": "教科書/問題集：表",
+    "id": 213,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "C'est compliqué.",
+    "meaning": "複雑だね",
+    "source": "教科書/問題集：表",
+    "id": 214,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Tant pis.",
+    "meaning": "しょうがない",
+    "source": "教科書/問題集：表",
+    "id": 215,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Merci beaucoup.",
+    "meaning": "ありがとうございます",
+    "source": "教科書/問題集：表",
+    "id": 216,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "De rien.",
+    "meaning": "どういたしまして",
+    "source": "教科書/問題集：表",
+    "id": 217,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "C'est gentil.",
+    "meaning": "ありがとう",
+    "source": "教科書/問題集：表",
+    "id": 218,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Pardon.",
+    "meaning": "すみません",
+    "source": "教科書/問題集：表",
+    "id": 219,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Excuse-moi. / Excusez-moi.",
+    "meaning": "すみません",
+    "source": "教科書/問題集：表",
+    "id": 220,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Désolé(e).",
+    "meaning": "ごめんなさい",
+    "source": "教科書/問題集：表",
+    "id": 221,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "C'est pas de ta faute.",
+    "meaning": "あなたのせいじゃない",
+    "source": "教科書/問題集：表",
+    "id": 222,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Tu peux m'aider ?",
+    "meaning": "手伝ってくれる？",
+    "source": "教科書/問題集：表",
+    "id": 223,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "S'il te plaît.",
+    "meaning": "お願い",
+    "source": "教科書/問題集：表",
+    "id": 224,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "S'il vous plaît.",
+    "meaning": "お願いします",
+    "source": "教科書/問題集：表",
+    "id": 225,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "Ça te dérange si... ?",
+    "meaning": "〜してもいい？",
+    "source": "教科書/問題集：表",
+    "id": 226,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "zéro",
+    "meaning": "0",
+    "source": "教科書/問題集：表",
+    "id": 227,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "un",
+    "meaning": "1 / ひとつ",
+    "source": "教科書/問題集：表",
+    "id": 228,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "deux",
+    "meaning": "2",
+    "source": "教科書/問題集：表",
+    "id": 229,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "trois",
+    "meaning": "3",
+    "source": "教科書/問題集：表",
+    "id": 230,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "quatre",
+    "meaning": "4",
+    "source": "教科書/問題集：表",
+    "id": 231,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "cinq",
+    "meaning": "5",
+    "source": "教科書/問題集：表",
+    "id": 232,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "six",
+    "meaning": "6",
+    "source": "教科書/問題集：表",
+    "id": 233,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "sept",
+    "meaning": "7",
+    "source": "教科書/問題集：表",
+    "id": 234,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "huit",
+    "meaning": "8",
+    "source": "教科書/問題集：表",
+    "id": 235,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "neuf",
+    "meaning": "9",
+    "source": "教科書/問題集：表",
+    "id": 236,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "dix",
+    "meaning": "10",
+    "source": "教科書/問題集：表",
+    "id": 237,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "onze",
+    "meaning": "11",
+    "source": "教科書/問題集：表",
+    "id": 238,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "douze",
+    "meaning": "12",
+    "source": "教科書/問題集：表",
+    "id": 239,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "vingt",
+    "meaning": "20",
+    "source": "教科書/問題集：表",
+    "id": 240,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "trente",
+    "meaning": "30",
+    "source": "教科書/問題集：表",
+    "id": 241,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "quarante",
+    "meaning": "40",
+    "source": "教科書/問題集：表",
+    "id": 242,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "cinquante",
+    "meaning": "50",
+    "source": "教科書/問題集：表",
+    "id": 243,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "soixante",
+    "meaning": "60",
+    "source": "教科書/問題集：表",
+    "id": 244,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "soixante-dix",
+    "meaning": "70",
+    "source": "教科書/問題集：表",
+    "id": 245,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "quatre-vingts",
+    "meaning": "80",
+    "source": "教科書/問題集：表",
+    "id": 246,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "quatre-vingt-dix",
+    "meaning": "90",
+    "source": "教科書/問題集：表",
+    "id": 247,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "cent",
+    "meaning": "100",
+    "source": "教科書/問題集：表",
+    "id": 248,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "mille",
+    "meaning": "1000",
+    "source": "教科書/問題集：表",
+    "id": 249,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "maintenant",
+    "meaning": "今",
+    "source": "教科書/問題集：表",
+    "id": 250,
+    "group": 5,
+    "groupName": "買い物・レストラン・仕事"
+  },
+  {
+    "term": "tout de suite",
+    "meaning": "すぐに",
+    "source": "教科書/問題集：表",
+    "id": 251,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "bientôt",
+    "meaning": "もうすぐ",
+    "source": "教科書/問題集：表",
+    "id": 252,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "aujourd'hui",
+    "meaning": "今日",
+    "source": "教科書/問題集：表",
+    "id": 253,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "demain",
+    "meaning": "明日",
+    "source": "教科書/問題集：表",
+    "id": 254,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "hier",
+    "meaning": "昨日",
+    "source": "教科書/問題集：表",
+    "id": 255,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "ce matin",
+    "meaning": "今朝",
+    "source": "教科書/問題集：表",
+    "id": 256,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "cet après-midi",
+    "meaning": "今日の午後",
+    "source": "教科書/問題集：表",
+    "id": 257,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "ce soir",
+    "meaning": "今晩",
+    "source": "教科書/問題集：表",
+    "id": 258,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "cette nuit",
+    "meaning": "今夜 / 昨夜",
+    "source": "教科書/問題集：表",
+    "id": 259,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "cette semaine",
+    "meaning": "今週",
+    "source": "教科書/問題集：表",
+    "id": 260,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "la semaine prochaine",
+    "meaning": "来週",
+    "source": "教科書/問題集：表",
+    "id": 261,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "la semaine dernière",
+    "meaning": "先週",
+    "source": "教科書/問題集：表",
+    "id": 262,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "ce week-end",
+    "meaning": "今週末",
+    "source": "教科書/問題集：表",
+    "id": 263,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "le mois prochain",
+    "meaning": "来月",
+    "source": "教科書/問題集：表",
+    "id": 264,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "l'année prochaine",
+    "meaning": "来年",
+    "source": "教科書/問題集：表",
+    "id": 265,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "lundi, mardi, mercredi",
+    "meaning": "月曜日・火曜日・水曜日",
+    "source": "教科書/問題集：表",
+    "id": 266,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "jeudi, vendredi",
+    "meaning": "木曜日・金曜日",
+    "source": "教科書/問題集：表",
+    "id": 267,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "samedi, dimanche",
+    "meaning": "土曜日・日曜日",
+    "source": "教科書/問題集：表",
+    "id": 268,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "tôt",
+    "meaning": "早く",
+    "source": "教科書/問題集：表",
+    "id": 269,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "tard",
+    "meaning": "遅く",
+    "source": "教科書/問題集：表",
+    "id": 270,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "longtemps",
+    "meaning": "長い間",
+    "source": "教科書/問題集：表",
+    "id": 271,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "souvent",
+    "meaning": "よく / しばしば",
+    "source": "教科書/問題集：表",
+    "id": 272,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "parfois / des fois",
+    "meaning": "時々",
+    "source": "教科書/問題集：表",
+    "id": 273,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "toujours",
+    "meaning": "いつも",
+    "source": "教科書/問題集：表",
+    "id": 274,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "jamais",
+    "meaning": "全然〜ない",
+    "source": "教科書/問題集：表",
+    "id": 275,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "pas encore",
+    "meaning": "まだ〜ない",
+    "source": "教科書/問題集：表",
+    "id": 276,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "tout à l'heure",
+    "meaning": "さっき / あとで",
+    "source": "教科書/問題集：表",
+    "id": 277,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "ici",
+    "meaning": "ここ",
+    "source": "教科書/問題集：表",
+    "id": 278,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "là / là-bas",
+    "meaning": "そこ / あそこ",
+    "source": "教科書/問題集：表",
+    "id": 279,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "à droite",
+    "meaning": "右に",
+    "source": "教科書/問題集：表",
+    "id": 280,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "à gauche",
+    "meaning": "左に",
+    "source": "教科書/問題集：表",
+    "id": 281,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "tout droit",
+    "meaning": "まっすぐ",
+    "source": "教科書/問題集：表",
+    "id": 282,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "en haut",
+    "meaning": "上に",
+    "source": "教科書/問題集：表",
+    "id": 283,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "en bas",
+    "meaning": "下に",
+    "source": "教科書/問題集：表",
+    "id": 284,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "devant",
+    "meaning": "前に",
+    "source": "教科書/問題集：表",
+    "id": 285,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "derrière",
+    "meaning": "後ろに",
+    "source": "教科書/問題集：表",
+    "id": 286,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "à côté de",
+    "meaning": "〜の隣に",
+    "source": "教科書/問題集：表",
+    "id": 287,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "en face de",
+    "meaning": "〜の向かいに",
+    "source": "教科書/問題集：表",
+    "id": 288,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "près de",
+    "meaning": "〜の近くに",
+    "source": "教科書/問題集：表",
+    "id": 289,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "loin de",
+    "meaning": "〜から遠い",
+    "source": "教科書/問題集：表",
+    "id": 290,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "partout",
+    "meaning": "どこでも / あちこち",
+    "source": "教科書/問題集：表",
+    "id": 291,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "nulle part",
+    "meaning": "どこにも〜ない",
+    "source": "教科書/問題集：表",
+    "id": 292,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "quelque part",
+    "meaning": "どこかに",
+    "source": "教科書/問題集：表",
+    "id": 293,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "bon / bonne",
+    "meaning": "いい / おいしい",
+    "source": "教科書/問題集：表",
+    "id": 294,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "mauvais(e)",
+    "meaning": "悪い",
+    "source": "教科書/問題集：表",
+    "id": 295,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "grand(e)",
+    "meaning": "大きい / 背が高い",
+    "source": "教科書/問題集：表",
+    "id": 296,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "petit(e)",
+    "meaning": "小さい / 背が低い",
+    "source": "教科書/問題集：表",
+    "id": 297,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "beau / belle",
+    "meaning": "美しい / かっこいい",
+    "source": "教科書/問題集：表",
+    "id": 298,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "joli(e)",
+    "meaning": "きれい / かわいい",
+    "source": "教科書/問題集：表",
+    "id": 299,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "nouveau / nouvelle",
+    "meaning": "新しい",
+    "source": "教科書/問題集：表",
+    "id": 300,
+    "group": 6,
+    "groupName": "自己紹介・意見・感謝・数字"
+  },
+  {
+    "term": "vieux / vieille",
+    "meaning": "古い / 年老いた",
+    "source": "教科書/問題集：表",
+    "id": 301,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "chaud(e)",
+    "meaning": "熱い / 暑い",
+    "source": "教科書/問題集：表",
+    "id": 302,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "froid(e)",
+    "meaning": "冷たい / 寒い",
+    "source": "教科書/問題集：表",
+    "id": 303,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "facile",
+    "meaning": "簡単",
+    "source": "教科書/問題集：表",
+    "id": 304,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "difficile",
+    "meaning": "難しい",
+    "source": "教科書/問題集：表",
+    "id": 305,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "cher / chère",
+    "meaning": "高い/ 親愛なる",
+    "source": "教科書/問題集：表",
+    "id": 306,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "pas cher",
+    "meaning": "安い",
+    "source": "教科書/問題集：表",
+    "id": 307,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "sympa",
+    "meaning": "感じいい / いい人",
+    "source": "教科書/問題集：表",
+    "id": 308,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "intéressant(e)",
+    "meaning": "面白い / 興味深い",
+    "source": "教科書/問題集：表",
+    "id": 309,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "ennuyeux / ennuyeuse",
+    "meaning": "つまらない",
+    "source": "教科書/問題集：表",
+    "id": 310,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "fatigué(e)",
+    "meaning": "疲れた",
+    "source": "教科書/問題集：表",
+    "id": 311,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "content(e)",
+    "meaning": "嬉しい / 満足",
+    "source": "教科書/問題集：表",
+    "id": 312,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "triste",
+    "meaning": "悲しい",
+    "source": "教科書/問題集：表",
+    "id": 313,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "bizarre",
+    "meaning": "変 / 奇妙",
+    "source": "教科書/問題集：表",
+    "id": 314,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "normal(e)",
+    "meaning": "普通",
+    "source": "教科書/問題集：表",
+    "id": 315,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "important(e)",
+    "meaning": "重要",
+    "source": "教科書/問題集：表",
+    "id": 316,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "possible",
+    "meaning": "可能",
+    "source": "教科書/問題集：表",
+    "id": 317,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "impossible",
+    "meaning": "不可能",
+    "source": "教科書/問題集：表",
+    "id": 318,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "prêt(e)",
+    "meaning": "準備できた",
+    "source": "教科書/問題集：表",
+    "id": 319,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "occupé(e)",
+    "meaning": "忙しい",
+    "source": "教科書/問題集：表",
+    "id": 320,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "beaucoup",
+    "meaning": "たくさん",
+    "source": "教科書/問題集：表",
+    "id": 321,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "un peu",
+    "meaning": "少し",
+    "source": "教科書/問題集：表",
+    "id": 322,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "trop",
+    "meaning": "〜すぎる",
+    "source": "教科書/問題集：表",
+    "id": 323,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "assez",
+    "meaning": "十分に / かなり",
+    "source": "教科書/問題集：表",
+    "id": 324,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "très",
+    "meaning": "とても",
+    "source": "教科書/問題集：表",
+    "id": 325,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "vraiment",
+    "meaning": "本当に",
+    "source": "教科書/問題集：表",
+    "id": 326,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "pas du tout",
+    "meaning": "全然〜ない",
+    "source": "教科書/問題集：表",
+    "id": 327,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "plus",
+    "meaning": "もっと / より",
+    "source": "教科書/問題集：表",
+    "id": 328,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "moins",
+    "meaning": "より少なく",
+    "source": "教科書/問題集：表",
+    "id": 329,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "autant",
+    "meaning": "同じくらい",
+    "source": "教科書/問題集：表",
+    "id": 330,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le café",
+    "meaning": "コーヒー",
+    "source": "教科書/問題集：表",
+    "id": 331,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le thé",
+    "meaning": "お茶",
+    "source": "教科書/問題集：表",
+    "id": 332,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "l'eau",
+    "meaning": "水",
+    "source": "教科書/問題集：表",
+    "id": 333,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le vin",
+    "meaning": "ワイン",
+    "source": "教科書/問題集：表",
+    "id": 334,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "la bière",
+    "meaning": "ビール",
+    "source": "教科書/問題集：表",
+    "id": 335,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le jus",
+    "meaning": "ジュース",
+    "source": "教科書/問題集：表",
+    "id": 336,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le lait",
+    "meaning": "牛乳",
+    "source": "教科書/問題集：表",
+    "id": 337,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le pain",
+    "meaning": "パン",
+    "source": "教科書/問題集：表",
+    "id": 338,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le fromage",
+    "meaning": "チーズ",
+    "source": "教科書/問題集：表",
+    "id": 339,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le poulet",
+    "meaning": "鶏肉",
+    "source": "教科書/問題集：表",
+    "id": 340,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le bœuf",
+    "meaning": "牛肉",
+    "source": "教科書/問題集：表",
+    "id": 341,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le porc",
+    "meaning": "豚肉",
+    "source": "教科書/問題集：表",
+    "id": 342,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le poisson",
+    "meaning": "魚",
+    "source": "教科書/問題集：表",
+    "id": 343,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le riz",
+    "meaning": "米",
+    "source": "教科書/問題集：表",
+    "id": 344,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "les pâtes",
+    "meaning": "パスタ",
+    "source": "教科書/問題集：表",
+    "id": 345,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "la salade",
+    "meaning": "サラダ",
+    "source": "教科書/問題集：表",
+    "id": 346,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "les légumes",
+    "meaning": "野菜",
+    "source": "教科書/問題集：表",
+    "id": 347,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "les fruits",
+    "meaning": "果物",
+    "source": "教科書/問題集：表",
+    "id": 348,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le gâteau",
+    "meaning": "ケーキ",
+    "source": "教科書/問題集：表",
+    "id": 349,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "la glace",
+    "meaning": "アイス",
+    "source": "教科書/問題集：表",
+    "id": 350,
+    "group": 7,
+    "groupName": "時間・場所"
+  },
+  {
+    "term": "le sel",
+    "meaning": "塩",
+    "source": "教科書/問題集：表",
+    "id": 351,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le sucre",
+    "meaning": "砂糖",
+    "source": "教科書/問題集：表",
+    "id": 352,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "l'huile",
+    "meaning": "油",
+    "source": "教科書/問題集：表",
+    "id": 353,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le beurre",
+    "meaning": "バター",
+    "source": "教科書/問題集：表",
+    "id": 354,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la cuisine",
+    "meaning": "キッチン",
+    "source": "教科書/問題集：表",
+    "id": 355,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la chambre",
+    "meaning": "寝室",
+    "source": "教科書/問題集：表",
+    "id": 356,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le salon",
+    "meaning": "リビング",
+    "source": "教科書/問題集：表",
+    "id": 357,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la salle de bain",
+    "meaning": "浴室",
+    "source": "教科書/問題集：表",
+    "id": 358,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "les toilettes",
+    "meaning": "トイレ",
+    "source": "教科書/問題集：表",
+    "id": 359,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "l'entrée",
+    "meaning": "玄関",
+    "source": "教科書/問題集：表",
+    "id": 360,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la table",
+    "meaning": "テーブル",
+    "source": "教科書/問題集：表",
+    "id": 361,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la chaise",
+    "meaning": "椅子",
+    "source": "教科書/問題集：表",
+    "id": 362,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le lit",
+    "meaning": "ベッド",
+    "source": "教科書/問題集：表",
+    "id": 363,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le canapé",
+    "meaning": "ソファ",
+    "source": "教科書/問題集：表",
+    "id": 364,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la fenêtre",
+    "meaning": "窓",
+    "source": "教科書/問題集：表",
+    "id": 365,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la porte",
+    "meaning": "ドア",
+    "source": "教科書/問題集：表",
+    "id": 366,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le frigo",
+    "meaning": "冷蔵庫",
+    "source": "教科書/問題集：表",
+    "id": 367,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la machine à laver",
+    "meaning": "洗濯機",
+    "source": "教科書/問題集：表",
+    "id": 368,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "l'aspirateur",
+    "meaning": "掃除機",
+    "source": "教科書/問題集：表",
+    "id": 369,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la poubelle",
+    "meaning": "ゴミ箱",
+    "source": "教科書/問題集：表",
+    "id": 370,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "les clés",
+    "meaning": "鍵",
+    "source": "教科書/問題集：表",
+    "id": 371,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la tête",
+    "meaning": "頭",
+    "source": "教科書/問題集：表",
+    "id": 372,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "les yeux",
+    "meaning": "目",
+    "source": "教科書/問題集：表",
+    "id": 373,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le nez",
+    "meaning": "鼻",
+    "source": "教科書/問題集：表",
+    "id": 374,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la bouche",
+    "meaning": "口",
+    "source": "教科書/問題集：表",
+    "id": 375,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "les oreilles",
+    "meaning": "耳",
+    "source": "教科書/問題集：表",
+    "id": 376,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le cou",
+    "meaning": "首",
+    "source": "教科書/問題集：表",
+    "id": 377,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le dos",
+    "meaning": "背中",
+    "source": "教科書/問題集：表",
+    "id": 378,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le ventre",
+    "meaning": "お腹",
+    "source": "教科書/問題集：表",
+    "id": 379,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le bras",
+    "meaning": "腕",
+    "source": "教科書/問題集：表",
+    "id": 380,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la main",
+    "meaning": "手",
+    "source": "教科書/問題集：表",
+    "id": 381,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "la jambe",
+    "meaning": "脚",
+    "source": "教科書/問題集：表",
+    "id": 382,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le pied",
+    "meaning": "足",
+    "source": "教科書/問題集：表",
+    "id": 383,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le cœur",
+    "meaning": "心臓 / 心",
+    "source": "教科書/問題集：表",
+    "id": 384,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "Quoi ? / Qu'est-ce que... ?",
+    "meaning": "何？",
+    "source": "教科書/問題集：表",
+    "id": 385,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "Qui ?",
+    "meaning": "誰？",
+    "source": "教科書/問題集：表",
+    "id": 386,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "Où ?",
+    "meaning": "どこ？",
+    "source": "教科書/問題集：表",
+    "id": 387,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "Quand ?",
+    "meaning": "いつ？",
+    "source": "教科書/問題集：表",
+    "id": 388,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "Comment ?",
+    "meaning": "どうやって？",
+    "source": "教科書/問題集：表",
+    "id": 389,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "pourquoi",
+    "meaning": "なぜ",
+    "source": "教科書/問題集：表",
+    "id": 390,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "Combien ?",
+    "meaning": "いくつ？いくら？",
+    "source": "教科書/問題集：表",
+    "id": 391,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "Quel(le) ?",
+    "meaning": "どの？",
+    "source": "教科書/問題集：表",
+    "id": 392,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "plus ... que",
+    "meaning": "C'est plus cher que Tokyo.",
+    "source": "教科書/問題集：表",
+    "id": 393,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "moins ... que",
+    "meaning": "C'est moins froid qu'hier.",
+    "source": "教科書/問題集：表",
+    "id": 394,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "aussi ... que",
+    "meaning": "C'est aussi bon que l'autre.",
+    "source": "教科書/問題集：表",
+    "id": 395,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "le/la plus ...",
+    "meaning": "C'est le plus grand.",
+    "source": "教科書/問題集：表",
+    "id": 396,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "meilleur(e) que",
+    "meaning": "〜より良い / 〜よりおいしい",
+    "source": "教科書/問題集：表",
+    "id": 397,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "bouffer",
+    "meaning": "食べる",
+    "source": "教科書/問題集：表",
+    "id": 398,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "bosser",
+    "meaning": "働く",
+    "source": "教科書/問題集：表",
+    "id": 399,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "un truc",
+    "meaning": "もの / こと",
+    "source": "教科書/問題集：表",
+    "id": 400,
+    "group": 8,
+    "groupName": "形容詞・程度・食べ物"
+  },
+  {
+    "term": "un machin",
+    "meaning": "もの / なんとか",
+    "source": "教科書/問題集：表",
+    "id": 401,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "kiffer",
+    "meaning": "大好き / ハマる",
+    "source": "教科書/問題集：表",
+    "id": 402,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "un mec",
+    "meaning": "男 / 彼氏",
+    "source": "教科書/問題集：表",
+    "id": 403,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "une meuf",
+    "meaning": "女 / 彼女",
+    "source": "教科書/問題集：表",
+    "id": 404,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "un pote",
+    "meaning": "友達",
+    "source": "教科書/問題集：表",
+    "id": 405,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "la bouffe",
+    "meaning": "食べ物 / ごはん",
+    "source": "教科書/問題集：表",
+    "id": 406,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "le boulot",
+    "meaning": "仕事",
+    "source": "教科書/問題集：表",
+    "id": 407,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "nickel",
+    "meaning": "完璧 / バッチリ",
+    "source": "教科書/問題集：表",
+    "id": 408,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "vachement",
+    "meaning": "すごく / めっちゃ",
+    "source": "教科書/問題集：表",
+    "id": 409,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "genre",
+    "meaning": "〜みたいな",
+    "source": "教科書/問題集：表",
+    "id": 410,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "ouf",
+    "meaning": "やばい",
+    "source": "教科書/問題集：表",
+    "id": 411,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "chelou",
+    "meaning": "怪しい / 変",
+    "source": "教科書/問題集：表",
+    "id": 412,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "relou",
+    "meaning": "うざい",
+    "source": "教科書/問題集：表",
+    "id": 413,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "salut",
+    "meaning": "やあ",
+    "source": "教科書/問題集：表",
+    "id": 414,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "merci",
+    "meaning": "ありがとう",
+    "source": "教科書/問題集：表",
+    "id": 415,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "désolé",
+    "meaning": "ごめん",
+    "source": "教科書/問題集：表",
+    "id": 416,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "t'inquiète",
+    "meaning": "心配しないで",
+    "source": "教科書/問題集：表",
+    "id": 417,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "je sais pas",
+    "meaning": "わからない",
+    "source": "教科書/問題集：表",
+    "id": 418,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "j'en peux plus",
+    "meaning": "もう無理",
+    "source": "教科書/問題集：表",
+    "id": 419,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "mort de rire",
+    "meaning": "笑",
+    "source": "教科書/問題集：表",
+    "id": 420,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "pété de rire",
+    "meaning": "爆笑",
+    "source": "教科書/問題集：表",
+    "id": 421,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "rendez-vous",
+    "meaning": "約束 / 待ち合わせ",
+    "source": "教科書/問題集：表",
+    "id": 422,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "coucou",
+    "meaning": "やっほー",
+    "source": "教科書/問題集：表",
+    "id": 423,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "bisous",
+    "meaning": "キス",
+    "source": "教科書/問題集：表",
+    "id": 424,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "me / m'",
+    "meaning": "私を/に",
+    "source": "教科書/問題集：表",
+    "id": 425,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "te / t'",
+    "meaning": "君を/に",
+    "source": "教科書/問題集：表",
+    "id": 426,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "le / la / l'",
+    "meaning": "彼を/彼女を/それを",
+    "source": "教科書/問題集：表",
+    "id": 427,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "lui",
+    "meaning": "彼に/彼女に",
+    "source": "教科書/問題集：表",
+    "id": 428,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "nous",
+    "meaning": "私たちを/に",
+    "source": "教科書/問題集：表",
+    "id": 429,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "les",
+    "meaning": "彼らを",
+    "source": "教科書/問題集：表",
+    "id": 430,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "en",
+    "meaning": "〜の中に / 〜で",
+    "source": "教科書/問題集：表",
+    "id": 431,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "le / la / l' / les",
+    "meaning": "特定のもの",
+    "source": "教科書/問題集：表",
+    "id": 432,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "un / une / des",
+    "meaning": "不特定のもの",
+    "source": "教科書/問題集：表",
+    "id": 433,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "du / de la / de l'",
+    "meaning": "部分",
+    "source": "教科書/問題集：表",
+    "id": 434,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "dans",
+    "meaning": "〜の中に",
+    "source": "教科書/問題集：表",
+    "id": 435,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "pour",
+    "meaning": "〜のために",
+    "source": "教科書/問題集：表",
+    "id": 436,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "avec",
+    "meaning": "〜と一緒に",
+    "source": "教科書/問題集：表",
+    "id": 437,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "sans",
+    "meaning": "〜なしで",
+    "source": "教科書/問題集：表",
+    "id": 438,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "chez",
+    "meaning": "〜の家で/に",
+    "source": "教科書/問題集：表",
+    "id": 439,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "sur",
+    "meaning": "〜の上に",
+    "source": "教科書/問題集：表",
+    "id": 440,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "sous",
+    "meaning": "〜の下に",
+    "source": "教科書/問題集：表",
+    "id": 441,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "que",
+    "meaning": "目的語の代わり",
+    "source": "教科書/問題集：表",
+    "id": 442,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "Au secours !",
+    "meaning": "助けて！",
+    "source": "教科書/問題集：表",
+    "id": 443,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "Appelez une ambulance !",
+    "meaning": "救急車を呼んで！",
+    "source": "教科書/問題集：表",
+    "id": 444,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "Appelez la police !",
+    "meaning": "警察を呼んで！",
+    "source": "教科書/問題集：表",
+    "id": 445,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "J'ai besoin d'aide.",
+    "meaning": "助けが必要です",
+    "source": "教科書/問題集：表",
+    "id": 446,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "Je suis perdu(e).",
+    "meaning": "迷子です",
+    "source": "教科書/問題集：表",
+    "id": 447,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "Je suis malade.",
+    "meaning": "体調が悪い",
+    "source": "教科書/問題集：表",
+    "id": 448,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "C'est urgent.",
+    "meaning": "緊急です",
+    "source": "教科書/問題集：表",
+    "id": 449,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "Où est l'hôpital ?",
+    "meaning": "病院はどこ？",
+    "source": "教科書/問題集：表",
+    "id": 450,
+    "group": 9,
+    "groupName": "家・身体・疑問詞・口語"
+  },
+  {
+    "term": "Où est la pharmacie ?",
+    "meaning": "薬局はどこ？",
+    "source": "教科書/問題集：表",
+    "id": 451,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "lundi",
+    "meaning": "月曜日",
+    "source": "教科書：時間表現",
+    "id": 452,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "mardi",
+    "meaning": "火曜日",
+    "source": "教科書：時間表現",
+    "id": 453,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "mercredi",
+    "meaning": "水曜日",
+    "source": "教科書：時間表現",
+    "id": 454,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "jeudi",
+    "meaning": "木曜日",
+    "source": "教科書：時間表現",
+    "id": 455,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "vendredi",
+    "meaning": "金曜日",
+    "source": "教科書：時間表現",
+    "id": 456,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "samedi",
+    "meaning": "土曜日",
+    "source": "教科書：時間表現",
+    "id": 457,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "dimanche",
+    "meaning": "日曜日",
+    "source": "教科書：時間表現",
+    "id": 458,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "être",
+    "meaning": "〜である / 〜です",
+    "source": "教科書：基本動詞",
+    "id": 459,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "aller",
+    "meaning": "行く / 近接未来を作る",
+    "source": "教科書：基本動詞",
+    "id": 460,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "faire",
+    "meaning": "する / 作る",
+    "source": "教科書：基本動詞",
+    "id": 461,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "pouvoir",
+    "meaning": "〜できる",
+    "source": "教科書：基本動詞",
+    "id": 462,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "vouloir",
+    "meaning": "〜したい / 欲しい",
+    "source": "教科書：基本動詞",
+    "id": 463,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "devoir",
+    "meaning": "〜しなければならない",
+    "source": "教科書：基本動詞",
+    "id": 464,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "savoir",
+    "meaning": "知っている / やり方を知る",
+    "source": "教科書：基本動詞",
+    "id": 465,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "dire",
+    "meaning": "言う",
+    "source": "教科書：基本動詞",
+    "id": 466,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "prendre",
+    "meaning": "取る / 注文する",
+    "source": "教科書：基本動詞",
+    "id": 467,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "venir",
+    "meaning": "来る",
+    "source": "教科書：基本動詞",
+    "id": 468,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "voir",
+    "meaning": "見る / わかる",
+    "source": "教科書：基本動詞",
+    "id": 469,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "mettre",
+    "meaning": "置く / 着る",
+    "source": "教科書：基本動詞",
+    "id": 470,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "penser",
+    "meaning": "思う / 考える",
+    "source": "教科書：基本動詞",
+    "id": 471,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "connaître",
+    "meaning": "人・場所を知っている",
+    "source": "教科書：基本動詞",
+    "id": 472,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "manger",
+    "meaning": "食べる",
+    "source": "教科書：基本動詞",
+    "id": 473,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "boire",
+    "meaning": "飲む",
+    "source": "教科書：基本動詞",
+    "id": 474,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "acheter",
+    "meaning": "買う",
+    "source": "教科書：基本動詞",
+    "id": 475,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "travailler",
+    "meaning": "働く",
+    "source": "教科書：基本動詞",
+    "id": 476,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "aimer",
+    "meaning": "好き / 愛する",
+    "source": "教科書：基本動詞",
+    "id": 477,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "du coup",
+    "meaning": "それで/だから",
+    "source": "会話100セット：KEY",
+    "id": 478,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "quand même",
+    "meaning": "それでも/やっぱり",
+    "source": "会話100セット：KEY",
+    "id": 479,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "Sinon",
+    "meaning": "それ以外は/ところで",
+    "source": "会話100セット：KEY",
+    "id": 480,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "Ça m'énerve",
+    "meaning": "イライラする",
+    "source": "会話100セット：KEY",
+    "id": 481,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "C'est pas la peine",
+    "meaning": "やらなくていい/無駄",
+    "source": "会話100セット：KEY",
+    "id": 482,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "C'est pas grave",
+    "meaning": "大したことない/問題ない",
+    "source": "会話100セット：KEY",
+    "id": 483,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "Tant mieux",
+    "meaning": "よかった",
+    "source": "会話100セット：KEY",
+    "id": 484,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "Déjà",
+    "meaning": "もう",
+    "source": "会話100セット：KEY",
+    "id": 485,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "Environ",
+    "meaning": "約/だいたい",
+    "source": "会話100セット：KEY",
+    "id": 486,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "T'as",
+    "meaning": "Tu as の口語短縮",
+    "source": "会話100セット：KEY",
+    "id": 487,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "et demie",
+    "meaning": "30分",
+    "source": "会話100セット：KEY",
+    "id": 488,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "et quart",
+    "meaning": "15分",
+    "source": "会話100セット：KEY",
+    "id": 489,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "moins le quart",
+    "meaning": "45分",
+    "source": "会話100セット：KEY",
+    "id": 490,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "Comme d'habitude",
+    "meaning": "いつも通り",
+    "source": "会話100セット：KEY",
+    "id": 491,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "Juste",
+    "meaning": "〜だけ",
+    "source": "会話100セット：KEY",
+    "id": 492,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "Moi, j'ai pas...",
+    "meaning": "主語を強調する口語",
+    "source": "会話100セット：KEY",
+    "id": 493,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "dehors",
+    "meaning": "外",
+    "source": "会話100セット：KEY",
+    "id": 494,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "Encore",
+    "meaning": "また/まだ",
+    "source": "会話100セット：KEY",
+    "id": 495,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "s'arrêter",
+    "meaning": "止まる",
+    "source": "会話100セット：KEY",
+    "id": 496,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "je dois y aller",
+    "meaning": "行かなきゃ",
+    "source": "会話100セット：KEY",
+    "id": 497,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "T'as tes clés ?",
+    "meaning": "鍵持った？",
+    "source": "会話100セット：KEY",
+    "id": 498,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "Toi aussi",
+    "meaning": "あなたもね",
+    "source": "会話100セット：KEY",
+    "id": 499,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "Si",
+    "meaning": "否定文に対して",
+    "source": "会話100セット：KEY",
+    "id": 500,
+    "group": 10,
+    "groupName": "代名詞・冠詞・前置詞・緊急"
+  },
+  {
+    "term": "Dépêche-toi",
+    "meaning": "急いで",
+    "source": "会話100セット：KEY",
+    "id": 501,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "J'ai envie de rien faire",
+    "meaning": "何もしたくない",
+    "source": "会話100セット：KEY",
+    "id": 502,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "se poser",
+    "meaning": "落ち着く/くつろぐ",
+    "source": "会話100セット：KEY",
+    "id": 503,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "devant un film",
+    "meaning": "映画の前で→映画を見ながら",
+    "source": "会話100セット：KEY",
+    "id": 504,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Aucune idée",
+    "meaning": "全く思いつかない",
+    "source": "会話100セット：KEY",
+    "id": 505,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Je m'occupe de...",
+    "meaning": "〜を担当する/やる",
+    "source": "会話100セット：KEY",
+    "id": 506,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Ça marche",
+    "meaning": "了解/OK",
+    "source": "会話100セット：KEY",
+    "id": 507,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Goûte",
+    "meaning": "味見して",
+    "source": "会話100セット：KEY",
+    "id": 508,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Il manque...",
+    "meaning": "〜が足りない",
+    "source": "会話100セット：KEY",
+    "id": 509,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "T'as raison",
+    "meaning": "その通り/正しい",
+    "source": "会話100セット：KEY",
+    "id": 510,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "J'ai la flemme de...",
+    "meaning": "〜するのが面倒/やる気が出ない",
+    "source": "会話100セット：KEY",
+    "id": 511,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Va pour...",
+    "meaning": "〜にしよう/〜でいいよ",
+    "source": "会話100セット：KEY",
+    "id": 512,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "T'as mis quoi dedans ?",
+    "meaning": "中に何入れた？",
+    "source": "会話100セット：KEY",
+    "id": 513,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Sérieux ?",
+    "meaning": "マジで？",
+    "source": "会話100セット：KEY",
+    "id": 514,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "La première fois que...",
+    "meaning": "〜するのは初めて",
+    "source": "会話100セット：KEY",
+    "id": 515,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "On a besoin de...",
+    "meaning": "〜が必要",
+    "source": "会話100セット：KEY",
+    "id": 516,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "C'est tout ?",
+    "meaning": "それだけ？/以上？買い物・注文で頻出",
+    "source": "会話100セット：KEY",
+    "id": 517,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Attends",
+    "meaning": "ちょっと待って",
+    "source": "会話100セット：KEY",
+    "id": 518,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Vous avez choisi ?",
+    "meaning": "決まりましたか？",
+    "source": "会話100セット：KEY",
+    "id": 519,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Le plat du jour",
+    "meaning": "本日のおすすめ",
+    "source": "会話100セット：KEY",
+    "id": 520,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Comme boisson ?",
+    "meaning": "飲み物は？",
+    "source": "会話100セット：KEY",
+    "id": 521,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "comme",
+    "meaning": "〜として",
+    "source": "会話100セット：KEY",
+    "id": 522,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "délicieux",
+    "meaning": "絶品",
+    "source": "会話100セット：KEY",
+    "id": 523,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "J'ai trop mangé",
+    "meaning": "食べすぎた",
+    "source": "会話100セット：KEY",
+    "id": 524,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "L'addition",
+    "meaning": "お会計",
+    "source": "会話100セット：KEY",
+    "id": 525,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "On a plus de...",
+    "meaning": "もう〜がない",
+    "source": "会話100セット：KEY",
+    "id": 526,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Mince",
+    "meaning": "しまった",
+    "source": "会話100セット：KEY",
+    "id": 527,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Pas de souci",
+    "meaning": "問題ないよ",
+    "source": "会話100セット：KEY",
+    "id": 528,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Ça fait longtemps que...",
+    "meaning": "〜してから長い/久しぶりに",
+    "source": "会話100セット：KEY",
+    "id": 529,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Je m'y mets",
+    "meaning": "取りかかる",
+    "source": "会話100セット：KEY",
+    "id": 530,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Chacun ses goûts",
+    "meaning": "人それぞれ",
+    "source": "会話100セット：KEY",
+    "id": 531,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "C'est à qui de...",
+    "meaning": "誰の番？",
+    "source": "会話100セット：KEY",
+    "id": 532,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "C'est ton tour",
+    "meaning": "あなたの番",
+    "source": "会話100セット：KEY",
+    "id": 533,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Je crois",
+    "meaning": "〜だと思う",
+    "source": "会話100セット：KEY",
+    "id": 534,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Il fait super beau",
+    "meaning": "めちゃくちゃ天気いい",
+    "source": "会話100セット：KEY",
+    "id": 535,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "T'es sûr(e) ?",
+    "meaning": "本当に？/確か？",
+    "source": "会話100セット：KEY",
+    "id": 536,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "On aurait dû...",
+    "meaning": "〜すべきだった",
+    "source": "会話100セット：KEY",
+    "id": 537,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Vous pouvez nous emmener à...",
+    "meaning": "〜まで連れて行ってもらえますか？",
+    "source": "会話100セット：KEY",
+    "id": 538,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "À peu près",
+    "meaning": "だいたい/おおよそ",
+    "source": "会話100セット：KEY",
+    "id": 539,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Allons-y",
+    "meaning": "行きましょう",
+    "source": "会話100セット：KEY",
+    "id": 540,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "crevé(e)",
+    "meaning": "めちゃくちゃ疲れた",
+    "source": "会話100セット：KEY",
+    "id": 541,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "C'est quelle ligne ?",
+    "meaning": "何線？電車で必須",
+    "source": "会話100セット：KEY",
+    "id": 542,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "On se retrouve...",
+    "meaning": "〜で待ち合わせ",
+    "source": "会話100セット：KEY",
+    "id": 543,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Ça te va ?",
+    "meaning": "それでいい？",
+    "source": "会話100セット：KEY",
+    "id": 544,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Vers",
+    "meaning": "〜頃",
+    "source": "会話100セット：KEY",
+    "id": 545,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "À tout à l'heure",
+    "meaning": "また後でね",
+    "source": "会話100セット：KEY",
+    "id": 546,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "T'inquiète pas",
+    "meaning": "心配しないで",
+    "source": "会話100セット：KEY",
+    "id": 547,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "Prends ton temps",
+    "meaning": "ゆっくりでいいよ",
+    "source": "会話100セット：KEY",
+    "id": 548,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "On s'assoit ?",
+    "meaning": "座る？",
+    "source": "会話100セット：KEY",
+    "id": 549,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "un banc",
+    "meaning": "ベンチ",
+    "source": "会話100セット：KEY",
+    "id": 550,
+    "group": 11,
+    "groupName": "会話KEY：生活・食事・外出"
+  },
+  {
+    "term": "calme",
+    "meaning": "静か",
+    "source": "会話100セット：KEY",
+    "id": 551,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "la clim",
+    "meaning": "エアコン",
+    "source": "会話100セット：KEY",
+    "id": 552,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "hein ?",
+    "meaning": "〜でしょ？/ね？同意を求める語尾",
+    "source": "会話100セット：KEY",
+    "id": 553,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Grave",
+    "meaning": "マジで/超",
+    "source": "会話100セット：KEY",
+    "id": 554,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Enfin !",
+    "meaning": "やっと！",
+    "source": "会話100セット：KEY",
+    "id": 555,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Je suis mort(e)",
+    "meaning": "死ぬほど疲れた",
+    "source": "会話100セット：KEY",
+    "id": 556,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Quelle journée",
+    "meaning": "なんて一日だ",
+    "source": "会話100セット：KEY",
+    "id": 557,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "une sieste",
+    "meaning": "昼寝",
+    "source": "会話100セット：KEY",
+    "id": 558,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Qu'est-ce qui se passe ?",
+    "meaning": "どうした？何があった？",
+    "source": "会話100セット：KEY",
+    "id": 559,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Tu veux en parler ?",
+    "meaning": "話したい？",
+    "source": "会話100セット：KEY",
+    "id": 560,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Ça va aller",
+    "meaning": "大丈夫になるよ",
+    "source": "会話100セット：KEY",
+    "id": 561,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Devine quoi !",
+    "meaning": "何だと思う？/当ててみて！",
+    "source": "会話100セット：KEY",
+    "id": 562,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Félicitations",
+    "meaning": "おめでとう",
+    "source": "会話100セット：KEY",
+    "id": 563,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "génial",
+    "meaning": "素晴らしい/最高",
+    "source": "会話100セット：KEY",
+    "id": 564,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Ouais",
+    "meaning": "うん",
+    "source": "会話100セット：KEY",
+    "id": 565,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Je me sens pas bien",
+    "meaning": "体調が悪い",
+    "source": "会話100セット：KEY",
+    "id": 566,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Tu as quoi ?",
+    "meaning": "どうした？/何が？",
+    "source": "会話100セット：KEY",
+    "id": 567,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "de la fièvre",
+    "meaning": "熱",
+    "source": "会話100セット：KEY",
+    "id": 568,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "un médicament",
+    "meaning": "薬",
+    "source": "会話100セット：KEY",
+    "id": 569,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Bof",
+    "meaning": "うーん/微妙",
+    "source": "会話100セット：KEY",
+    "id": 570,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Qu'est-ce qui s'est passé ?",
+    "meaning": "何があった？",
+    "source": "会話100セット：KEY",
+    "id": 571,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "de travers",
+    "meaning": "うまくいかない/おかしい",
+    "source": "会話100セット：KEY",
+    "id": 572,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Ça arrive",
+    "meaning": "そういうこともある",
+    "source": "会話100セット：KEY",
+    "id": 573,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "J'espère",
+    "meaning": "そうだといいな",
+    "source": "会話100セット：KEY",
+    "id": 574,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "C'est rien de grave",
+    "meaning": "大したことない",
+    "source": "会話100セット：KEY",
+    "id": 575,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "J'étais inquiet(e)",
+    "meaning": "心配してた",
+    "source": "会話100セット：KEY",
+    "id": 576,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Fais attention",
+    "meaning": "気をつけて",
+    "source": "会話100セット：KEY",
+    "id": 577,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Tu savais que...?",
+    "meaning": "〜って知ってた？",
+    "source": "会話100セット：KEY",
+    "id": 578,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "chouette",
+    "meaning": "いいね/素敵",
+    "source": "会話100セット：KEY",
+    "id": 579,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "son copain",
+    "meaning": "彼氏",
+    "source": "会話100セット：KEY",
+    "id": 580,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "J'y arrive pas",
+    "meaning": "できない/うまくいかない",
+    "source": "会話100セット：KEY",
+    "id": 581,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Tu vas y arriver",
+    "meaning": "きっとできるよ",
+    "source": "会話100セット：KEY",
+    "id": 582,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Tu crois ?",
+    "meaning": "そう思う？",
+    "source": "会話100セット：KEY",
+    "id": 583,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "je bosse",
+    "meaning": "働く",
+    "source": "会話100セット：KEY",
+    "id": 584,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Je suis libre",
+    "meaning": "暇/空いてる",
+    "source": "会話100セット：KEY",
+    "id": 585,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "On se voit",
+    "meaning": "会おう",
+    "source": "会話100セット：KEY",
+    "id": 586,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Ça me va",
+    "meaning": "それでOK/合ってる",
+    "source": "会話100セット：KEY",
+    "id": 587,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "On avait dit...",
+    "meaning": "〜って言ってたよね",
+    "source": "会話100セット：KEY",
+    "id": 588,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "En août",
+    "meaning": "8月に",
+    "source": "会話100セット：KEY",
+    "id": 589,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Une autre fois",
+    "meaning": "また今度",
+    "source": "会話100セット：KEY",
+    "id": 590,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "C'est toujours bon pour... ?",
+    "meaning": "〜の予定はまだ大丈夫？",
+    "source": "会話100セット：KEY",
+    "id": 591,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Je peux plus",
+    "meaning": "もうできない",
+    "source": "会話100セット：KEY",
+    "id": 592,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Un truc est venu",
+    "meaning": "用事ができた",
+    "source": "会話100セット：KEY",
+    "id": 593,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "On reporte ?",
+    "meaning": "延期する？",
+    "source": "会話100セット：KEY",
+    "id": 594,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Avec plaisir",
+    "meaning": "喜んで",
+    "source": "会話100セット：KEY",
+    "id": 595,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Je ramène quoi ?",
+    "meaning": "何持って行く？",
+    "source": "会話100セット：KEY",
+    "id": 596,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Comme tu veux",
+    "meaning": "お好きに",
+    "source": "会話100セット：KEY",
+    "id": 597,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "le ciné",
+    "meaning": "映画館",
+    "source": "会話100セット：KEY",
+    "id": 598,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "J'ai entendu parler",
+    "meaning": "聞いたことある/噂を聞いた",
+    "source": "会話100セット：KEY",
+    "id": 599,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  },
+  {
+    "term": "Paraît que...",
+    "meaning": "〜らしい",
+    "source": "会話100セット：KEY",
+    "id": 600,
+    "group": 12,
+    "groupName": "会話KEY：感情・予定・社交"
+  }
+]
+  </script>
+
+  <script>
+    const VOCAB = JSON.parse(document.getElementById('vocab-data').textContent);
+    const TOTAL_GROUPS = 12;
+    const BLOCK_SIZE = 50;
+    const STORAGE_KEY = 'fr600_mcq_progress_v1';
+
+    const $ = (id) => document.getElementById(id);
+    const state = {
+      group: 1,
+      order: [],
+      pos: 0,
+      answered: false,
+      sessionCorrect: 0,
+      sessionAnswered: 0,
+      currentChoices: [],
+      currentCorrect: null,
+      progress: loadProgress(),
+      wrongSet: new Set()
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        return JSON.parse(raw);
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+    }
+
+    function shuffle(array) {
+      const a = [...array];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getBlock(group) {
+      return VOCAB.filter(v => v.group === group);
+    }
+
+    function makeOrder(group, onlyWrong=false) {
+      let block = getBlock(group);
+      if (onlyWrong) {
+        block = block.filter(v => state.wrongSet.has(v.id));
+      }
+      if ($('shuffleToggle').checked) block = shuffle(block);
+      return block.map(v => v.id);
+    }
+
+    function getItemById(id) {
+      return VOCAB.find(v => v.id === id);
+    }
+
+    function escapeText(s) {
+      return String(s ?? '');
+    }
+
+    function uniqueMeanings(excludeId) {
+      const seen = new Set();
+      const pool = [];
+      for (const v of VOCAB) {
+        if (v.id === excludeId) continue;
+        const key = v.meaning.trim();
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        pool.push(v.meaning);
+      }
+      return pool;
+    }
+
+    function makeChoices(item) {
+      const distractors = shuffle(uniqueMeanings(item.id))
+        .filter(m => m !== item.meaning)
+        .slice(0, 3);
+      return shuffle([item.meaning, ...distractors]);
+    }
+
+    function renderGroups() {
+      const box = $('groupList');
+      box.innerHTML = '';
+      for (let g = 1; g <= TOTAL_GROUPS; g++) {
+        const block = getBlock(g);
+        const answeredCount = block.filter(v => state.progress[v.id]?.answered).length;
+        const correctCount = block.filter(v => state.progress[v.id]?.correct).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'group-btn' + (g === state.group ? ' active' : '');
+        btn.innerHTML = `
+          <div class="group-top"><span>Block ${g}</span><span>${correctCount}/${BLOCK_SIZE}</span></div>
+          <div class="group-name">${block[0].groupName}</div>
+          <div class="mini-bar"><span style="width:${Math.round(answeredCount / BLOCK_SIZE * 100)}%"></span></div>
+        `;
+        btn.addEventListener('click', () => startGroup(g));
+        box.appendChild(btn);
+      }
+    }
+
+    function startGroup(group, onlyWrong=false) {
+      state.group = group;
+      state.order = makeOrder(group, onlyWrong);
+      if (state.order.length === 0) {
+        alert('このブロックに復習対象の誤答はありません。');
+        state.order = makeOrder(group, false);
+      }
+      state.pos = 0;
+      state.answered = false;
+      state.sessionCorrect = 0;
+      state.sessionAnswered = 0;
+      state.wrongSet = new Set();
+      $('review').classList.remove('show');
+      renderGroups();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const id = state.order[state.pos];
+      const item = getItemById(id);
+      state.answered = false;
+      state.currentCorrect = item.meaning;
+      state.currentChoices = makeChoices(item);
+
+      $('blockTitle').textContent = `Block ${state.group}：${item.groupName}`;
+      $('progressText').textContent = `${state.pos + 1} / ${state.order.length}`;
+      $('progressBar').style.width = `${Math.round((state.pos) / state.order.length * 100)}%`;
+      $('scoreText').textContent = `正解 ${state.sessionCorrect} / ${state.sessionAnswered}`;
+      updateSavedText();
+
+      $('term').textContent = item.term;
+      $('meta').textContent = `No.${item.id} / 出典: ${item.source}`;
+      $('result').className = 'result';
+      $('result').innerHTML = '';
+      $('actions').className = 'actions';
+
+      const choices = $('choices');
+      choices.innerHTML = '';
+      state.currentChoices.forEach((choice, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'choice';
+        b.dataset.choice = choice;
+        b.innerHTML = `<span class="mark">${String.fromCharCode(65 + idx)}</span><span></span>`;
+        b.querySelector('span:last-child').textContent = choice;
+        b.addEventListener('click', () => answer(choice, b));
+        choices.appendChild(b);
+      });
+    }
+
+    function updateSavedText() {
+      const block = getBlock(state.group);
+      const answeredCount = block.filter(v => state.progress[v.id]?.answered).length;
+      $('savedText').textContent = `保存済み ${answeredCount} / ${BLOCK_SIZE}`;
+    }
+
+    function answer(choice, button) {
+      if (state.answered) return;
+      state.answered = true;
+      const id = state.order[state.pos];
+      const item = getItemById(id);
+      const ok = choice === item.meaning;
+      state.sessionAnswered++;
+      if (ok) state.sessionCorrect++;
+      else state.wrongSet.add(id);
+
+      state.progress[id] = {
+        answered: true,
+        correct: ok,
+        lastChoice: choice,
+        at: new Date().toISOString()
+      };
+      saveProgress();
+
+      document.querySelectorAll('.choice').forEach(btn => {
+        btn.disabled = true;
+        const c = btn.dataset.choice;
+        if (c === item.meaning) btn.classList.add('correct');
+        if (btn === button && !ok) btn.classList.add('wrong');
+      });
+
+      const result = $('result');
+      result.className = 'result show ' + (ok ? 'ok' : 'bad');
+      result.innerHTML = `
+        <strong>${ok ? '正解' : '不正解'}</strong>
+        <div>${ok ? 'この語は覚えられています。' : 'ここは暗記対象です。次にもう一度出すと定着しやすいです。'}</div>
+        <div class="correct-answer">正解：${item.meaning}</div>
+      `;
+
+      $('actions').className = 'actions show';
+      $('scoreText').textContent = `正解 ${state.sessionCorrect} / ${state.sessionAnswered}`;
+      $('progressBar').style.width = `${Math.round((state.pos + 1) / state.order.length * 100)}%`;
+      updateSavedText();
+      renderGroups();
+
+      if (ok && $('autoNextToggle').checked) {
+        window.setTimeout(() => nextQuestion(), 800);
+      }
+    }
+
+    function nextQuestion() {
+      if (state.pos < state.order.length - 1) {
+        state.pos++;
+        renderQuestion();
+      } else {
+        finishBlock();
+      }
+    }
+
+    function finishBlock() {
+      $('term').textContent = 'Block 完了';
+      $('meta').textContent = `Block ${state.group} / セッション正解率：${state.sessionAnswered ? Math.round(state.sessionCorrect / state.sessionAnswered * 100) : 0}%`;
+      $('choices').innerHTML = '';
+      $('result').className = 'result show ok';
+      $('result').innerHTML = `
+        <strong>お疲れさまです。</strong>
+        <div>このブロックは終了です。次の50語へ進むか、誤答だけ復習できます。</div>
+        <div class="correct-answer">今回：${state.sessionCorrect} / ${state.sessionAnswered} 正解</div>
+      `;
+      $('actions').className = 'actions show';
+      $('nextBtn').textContent = state.group < TOTAL_GROUPS ? '次のブロックへ' : 'Block 1へ戻る';
+      $('progressText').textContent = `${state.order.length} / ${state.order.length}`;
+      $('progressBar').style.width = '100%';
+    }
+
+    $('nextBtn').addEventListener('click', () => {
+      if ($('term').textContent === 'Block 完了') {
+        const next = state.group < TOTAL_GROUPS ? state.group + 1 : 1;
+        $('nextBtn').textContent = '次の問題へ';
+        startGroup(next);
+      } else {
+        nextQuestion();
+      }
+    });
+
+    $('retryWrongBtn').addEventListener('click', () => {
+      if (state.wrongSet.size === 0) {
+        alert('このセッションの誤答はありません。');
+        return;
+      }
+      state.order = Array.from(state.wrongSet);
+      if ($('shuffleToggle').checked) state.order = shuffle(state.order);
+      state.pos = 0;
+      state.sessionCorrect = 0;
+      state.sessionAnswered = 0;
+      state.wrongSet = new Set();
+      $('nextBtn').textContent = '次の問題へ';
+      renderQuestion();
+    });
+
+    $('showListBtn').addEventListener('click', () => {
+      const review = $('review');
+      const grid = $('wordGrid');
+      grid.innerHTML = '';
+      getBlock(state.group).forEach(v => {
+        const card = document.createElement('div');
+        card.className = 'word-card';
+        const w = document.createElement('div');
+        w.className = 'w';
+        w.textContent = `${v.id}. ${v.term}`;
+        const m = document.createElement('div');
+        m.className = 'm';
+        m.textContent = v.meaning;
+        card.appendChild(w);
+        card.appendChild(m);
+        grid.appendChild(card);
+      });
+      review.classList.toggle('show');
+    });
+
+    $('resetProgressBtn').addEventListener('click', () => {
+      if (!confirm('全ブロックの保存済み進捗をリセットしますか？')) return;
+      state.progress = {};
+      saveProgress();
+      state.sessionCorrect = 0;
+      state.sessionAnswered = 0;
+      renderGroups();
+      renderQuestion();
+    });
+
+    $('shuffleToggle').addEventListener('change', () => startGroup(state.group));
+    $('autoNextToggle').addEventListener('change', () => {});
+    renderGroups();
+    startGroup(1);
+  </script>
+</body>
+</html>
